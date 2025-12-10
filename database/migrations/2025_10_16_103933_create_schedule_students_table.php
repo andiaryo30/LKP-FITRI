@@ -16,8 +16,9 @@ return new class extends Migration
             $table->unsignedBigInteger('schedule_id');
             $table->unsignedBigInteger('student_id');
             $table->date('joined_at');
-            $table->decimal('final_score', 3, 2)->nullable();
+            $table->decimal('final_score', 5, 2)->nullable();
             $table->string('status');
+            $table->string('certificate_file')->nullable();
             $table->timestamps();
             $table->foreign('schedule_id')->references('id')->on('schedules')->cascadeOnUpdate()->cascadeOnDelete();
             $table->foreign('student_id')->references('id')->on('students')->cascadeOnUpdate()->cascadeOnDelete();

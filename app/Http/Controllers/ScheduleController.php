@@ -127,7 +127,7 @@ class ScheduleController extends Controller
     public function show(Schedule $schedule)
     {
         $schedule->load([
-            'scheduleStudents.student.user',
+            'students.user',
             'attendanceSessions'
         ]);
 
@@ -239,19 +239,36 @@ class ScheduleController extends Controller
             'schedule_student_id' => 'required|exists:schedule_students,id',
             'status' => 'required|string|in:Aktif,Lulus,Tidak Aktif',
             'final_score' => 'nullable|numeric|min:0|max:100',
+            'certificate' => 'nullable|mimes:pdf|max:2048', // tambahan
         ]);
-
+    
         $scheduleStudent = ScheduleStudent::where('schedule_id', $scheduleId)
             ->where('id', $request->schedule_student_id)
             ->firstOrFail();
-
-        $scheduleStudent->update([
-            'status' => $request->status,
-            'final_score' => $request->final_score,
-        ]);
-
+    
+        // Jika status Lulus dan upload file sertifikat
+        if ($request->status === 'Lulus' && $request->hasFile('certificate')) {
+            $file = $request->file('certificate');
+    
+            // buat nama file unik
+            $filename = 'certificate_' . $scheduleStudent->id . '_' . time() . '.pdf';
+    
+            // simpan ke storage/app/public/certificates
+            $file->storeAs('certificates', $filename, 'public');
+    
+            // simpan path ke database
+            $scheduleStudent->certificate_file = 'certificates/' . $filename;
+        }
+    
+        // update status dan nilai
+        $scheduleStudent->status = $request->status;
+        $scheduleStudent->final_score = $request->final_score;
+    
+        $scheduleStudent->save();
+    
         return back()->with('success', 'Data student berhasil diperbarui.');
     }
+    
 
     /**
      * Show the form for editing the specified resource.

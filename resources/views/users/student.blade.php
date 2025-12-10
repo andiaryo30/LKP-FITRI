@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="flex justify-between items-center mb-4">
-        <h1 class="text-xl font-bold">Daftar Student</h1>
+        <h1 class="text-xl font-bold">Kelola Siswa</h1>
     </div>
 
     <div class="bg-white shadow-md rounded-lg overflow-x-auto">
@@ -27,7 +27,7 @@
                         'pending' => ['label' => 'Pending', 'bg' => 'bg-orange-100', 'text' => 'text-orange-700'],
                         'rejected'  => ['label' => 'Rejected', 'bg' => 'bg-red-100', 'text' => 'text-red-700'],
                         'accepted'  => ['label' => 'Accepted', 'bg' => 'bg-green-100', 'text' => 'text-green-700'],
-                        default   => ['label' => 'NULL', 'bg' => 'bg-red-100', 'text' => 'text-red-700'],
+                        default   => ['label' => 'Not Upload', 'bg' => 'bg-red-100', 'text' => 'text-red-700'],
                     };
                 @endphp
                     <tr>

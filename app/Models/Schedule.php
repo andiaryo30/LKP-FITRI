@@ -29,6 +29,6 @@ class Schedule extends Model
 
     public function students(){
         return $this->belongsToMany(Student::class, 'schedule_students', 'schedule_id', 'student_id')
-                ->withPivot(['final_score', 'status']);
+                ->withPivot(['final_score', 'status', 'certificate_file']);
     }
 }

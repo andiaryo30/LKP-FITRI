@@ -39,7 +39,19 @@
             <p class="text-base font-medium text-gray-800">{{ $pivot->final_score }}</p>
         </div>
         @endif
+        @if($pivot->status === 'Lulus' && $pivot->certificate_file)
+            <div>
+                <p class="text-sm text-gray-500">Sertifikat</p>
+                <a href="{{ asset('storage/' . $pivot->certificate_file) }}"
+                class="inline-block mt-1 px-3 py-2 bg-green-600 hover:bg-green-700 text-white text-xs rounded-md"
+                target="_blank">
+                    <i class="fa-solid fa-download mr-1"></i> Download Sertifikat
+                </a>
+            </div>
+        @endif
+
     </div>
+
 
     <div class="mb-6">
         <p class="text-sm text-gray-500 mb-1">Deskripsi</p>

@@ -5,7 +5,7 @@
 <!-- Sidebar -->
 <aside id="sidebar" class="fixed z-40 top-0 left-0 w-64 min-h-screen bg-white border-r border-gray-200 transform -translate-x-full transition-transform duration-300 lg:translate-x-0 lg:static lg:z-auto">
     <div class="p-4 flex items-center gap-2">
-    <img src="/logo" alt="Logo" class="w-8 h-8" />
+    <img src="{{ asset('logo-lkp-fitri.jpeg') }}" alt="Logo LKP Fitri" class="w-8 h-8 rounded-full object-cover" />
     <div>
         <h1 class="font-bold text-sm">LKP-FITRI</h1>
         <p class="text-xs text-gray-500">Staff</p>
@@ -20,11 +20,11 @@
     @hasrole('admin')
     <a href="{{ route('admins.index') }}" class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100">
         <i class="fa-solid fa-user w-5 h-5 pt-1 text-gray-600"></i>
-        Daftar Admin
+        Kelola User
     </a>
     <a href="{{ route('students.index') }}" class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100">
         <i class="fa-solid fa-graduation-cap w-5 h-5 pt-1 text-gray-600"></i>
-        Daftar Student
+        Kelola Siswa
     </a>
     <a href="{{ route('referrals.index') }}" class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100">
         <i class="fa-solid fa-ticket w-5 h-5 pt-1 text-gray-600"></i>

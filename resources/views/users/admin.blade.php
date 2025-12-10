@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="flex justify-between items-center mb-4">
-        <h1 class="text-xl font-bold">Daftar Admin</h1>
+        <h1 class="text-xl font-bold">Kelola User</h1>
         <button onclick="document.getElementById('modal-tambah-admin').classList.remove('hidden')" class="bg-black text-white px-4 py-2 rounded-md shadow hover:bg-gray-800">
             Tambah
         </button>

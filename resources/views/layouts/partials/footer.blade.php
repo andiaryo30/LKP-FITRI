@@ -1,3 +1,4 @@
 <footer class="bg-white shadow px-6 py-4 text-sm text-gray-500 text-center">
-    &copy; {{ date('Y') }} FasterRoom — Fakultas Sains Terapan . Universitas Suryakancana.
+    &copy; {{ date('Y') }} Lembaga Kursus Pelatihan-FITRI.
 </footer>
+

@@ -12,7 +12,8 @@ class ScheduleStudent extends Model
         'student_id',
         'joined_at',
         'final_score',
-        'status'
+        'status',
+        'certificate_file'
     ];
 
     public function schedule()

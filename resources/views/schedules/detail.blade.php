@@ -124,7 +124,6 @@
                     </tbody>
                 </table>
             </div>
-        </div>
 
         <!-- Tab 2: Daftar Student -->
         <div id="content-student" class="tab-content hidden">
@@ -141,17 +140,17 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($schedule->scheduleStudents as $scheduleStudent)
+                        @forelse ($schedule->students as $student)
                             <tr class="border-b">
                                 <td class="px-4 py-2">{{ $loop->iteration }}</td>
-                                <td class="px-4 py-2">{{ $scheduleStudent->student->user->name }}</td>
-                                <td class="px-4 py-2">{{ $scheduleStudent->student->user->email }}</td>
-                                <td class="px-4 py-2">{{ $scheduleStudent->status }}</td>
-                                <td class="px-4 py-2">{{ $scheduleStudent->final_score ?? '-' }}</td>
+                                <td class="px-4 py-2">{{ $student->user->name }}</td>
+                                <td class="px-4 py-2">{{ $student->user->email }}</td>
+                                <td class="px-4 py-2">{{ $student->pivot->status }}</td>
+                                <td class="px-4 py-2">{{ $student->pivot->final_score ?? '-' }}</td>
                                 <td class="px-4 py-2">
                                     <button
                                         type="button"
-                                        onclick="openEditStudentModal({{ $scheduleStudent->id }}, '{{ $scheduleStudent->status }}', '{{ $scheduleStudent->final_score }}')"
+                                        onclick="openEditStudentModal({{ $student->pivot->id }}, '{{ $student->pivot->status }}', '{{ $student->pivot->final_score }}')"
                                         class="text-blue-600 hover:text-blue-900 border border-blue-600 rounded-md px-3 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-blue-200">
                                         Edit
                                     </button>
@@ -202,16 +201,15 @@
                                     <option value="Selasa">Selasa</option>
                                     <option value="Rabu">Rabu</option>
                                     <option value="Kamis">Kamis</option>
-                                    <option value="Jumaat">Jumaat</option>
+                                    <option value="Jumaat">Jumat</option>
                                     <option value="Sabtu">Sabtu</option>
                                     <option value="Minggu">Minggu</option>
-                                </select>
-                            </div>
-                        @error('day_of_week')
-                            <div class="text-red-500 text-xs mt-2">{{ $message }}</div>
-                        @enderror
+                        </select>
                     </div>
-
+                    @error('day_of_week')
+                        <div class="text-red-500 text-xs mt-2">{{ $message }}</div>
+                    @enderror
+                </div>
                     <!-- Time -->
                     <div>
                         <label for="start_time" class="block mb-2 text-sm font-medium text-gray-900">Jam Mulai:</label>
@@ -280,7 +278,8 @@
 
             <h2 class="text-lg font-semibold mb-4">Edit Student</h2>
 
-                <form id="editStudentForm" action="{{ route('schedules.updateStudent', $schedule->id) }}" method="POST">
+                <form id="editStudentForm" action="{{ route('schedules.updateStudent', $schedule->id) }}" method="POST" enctype="multipart/form-data"
+                >
                     @csrf
                     @method('PATCH')
 
@@ -300,6 +299,13 @@
                             <div class="text-red-500 text-xs mt-2">{{ $message }}</div>
                         @enderror
                     </div>
+
+                    <div id="upload_certificate_box" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700">Upload Sertifikat (PDF)</label>
+                        <input type="file" name="certificate" accept="application/pdf"
+                            class="w-full border border-gray-300 rounded-md px-3 py-2 mt-1 text-sm">
+                    </div>
+
 
                     <!-- Final Score -->
                     <div>
@@ -333,6 +339,17 @@
 
 @vite('resources/js/app.js')
 <script>
+
+document.getElementById('status').addEventListener('change', function () {
+    const box = document.getElementById('upload_certificate_box');
+
+    if (this.value === 'Lulus') {
+        box.classList.remove('hidden');
+    } else {
+        box.classList.add('hidden');
+    }
+});
+
 function toggleDropdownOption() {
     document.getElementById('dropdownMenuOption').classList.toggle('hidden');
 }
@@ -348,6 +365,7 @@ function openEditModal(schedule) {
     // Isi data ke form
     form.querySelector('[name="name"]').value = schedule.name;
     form.querySelector('[name="day_of_week"]').value = schedule.day_of_week;
+    form.querySelector('[name="date"]').value = schedule.date;
     form.querySelector('[name="start_time"]').value = schedule.start_time;
     form.querySelector('[name="end_time"]').value = schedule.end_time;
     form.querySelector('[name="room"]').value = schedule.room;
